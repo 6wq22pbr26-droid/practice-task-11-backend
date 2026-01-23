@@ -84,3 +84,12 @@ app.delete("/api/items/:id", async (req, res) => {
 connectDB().then(() => {
   app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
 });
+
+// Version endpoint
+app.get("/version", (req, res) => {
+  res.json({
+    version: "1.1",
+    updatedAt: "2026-01-18",
+  });
+});
+
